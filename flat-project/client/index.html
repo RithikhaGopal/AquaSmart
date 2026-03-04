@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AquaSmart — Intelligent Irrigation Platform</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+
+<!-- PARTICLE BACKGROUND -->
+<div id="particles-js"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="logo-icon">💧</span>
+    <span class="logo-text">AquaSmart</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#impact">Impact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" id="themeToggle" title="Toggle theme">🌙</button>
+    <a href="login.html" class="btn-outline">Login</a>
+    <a href="register.html" class="btn-primary">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>AI-Powered Water Management</span>
+    </div>
+    <h1 class="hero-title">
+      Smart Irrigation<br/>
+      <span class="gradient-text">Saves the Planet</span>
+    </h1>
+    <p class="hero-sub">
+      Reduce water wastage by <strong>30–40%</strong> using IoT-inspired soil analysis, real-time monitoring, and AI-driven irrigation predictions. Built for modern farmers.
+    </p>
+    <div class="hero-actions">
+      <a href="register.html" class="btn-primary btn-lg pulse-btn">Start Free Trial</a>
+      <a href="#features" class="btn-ghost btn-lg">Explore Features →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="40">0</span><span>%</span><p>Water Saved</p></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="2400">0</span><span>+</span><p>Farms Active</p></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="98">0</span><span>%</span><p>AI Accuracy</p></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="globe-container">
+      <div class="globe">
+        <div class="globe-ring ring1"></div>
+        <div class="globe-ring ring2"></div>
+        <div class="globe-ring ring3"></div>
+        <div class="globe-core">
+          <div class="moisture-gauge">
+            <svg viewBox="0 0 200 200" class="gauge-svg">
+              <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="url(#gaugeGrad)" stroke-width="12"
+                stroke-dasharray="400" stroke-dashoffset="120" stroke-linecap="round"
+                transform="rotate(-90 100 100)" class="gauge-progress"/>
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#00d4ff"/>
+                  <stop offset="100%" style="stop-color:#00ff88"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="gauge-label">
+              <span class="gauge-num">72</span>
+              <span class="gauge-unit">%</span>
+              <p>Soil Moisture</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-card card-1">🌱 Crop: Wheat</div>
+      <div class="floating-card card-2">🌧️ Rain: 20% chance</div>
+      <div class="floating-card card-3">⚡ Pump: ON</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="section" id="features">
+  <div class="section-header">
+    <span class="section-tag">CAPABILITIES</span>
+    <h2>Everything You Need to<br/><span class="gradient-text">Farm Smarter</span></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card" style="--delay: 0s">
+      <div class="feature-icon">🤖</div>
+      <h3>AI Irrigation Prediction</h3>
+      <p>Our ML model analyzes soil moisture, weather forecasts, and crop types to suggest the optimal time to irrigate — saving water and improving yield.</p>
+      <div class="feature-tag">Novelty Feature</div>
+    </div>
+    <div class="feature-card" style="--delay: 0.1s">
+      <div class="feature-icon">📊</div>
+      <h3>Real-Time Dashboard</h3>
+      <p>Live animated gauges, water usage charts, and soil heatmaps give farmers complete situational awareness of their fields at a glance.</p>
+    </div>
+    <div class="feature-card" style="--delay: 0.2s">
+      <div class="feature-icon">🚿</div>
+      <h3>Automated Pump Control</h3>
+      <p>One-tap pump control with backend log storage. Full irrigation history with timestamps and water volume data always accessible.</p>
+    </div>
+    <div class="feature-card" style="--delay: 0.3s">
+      <div class="feature-icon">🗺️</div>
+      <h3>Multi-Field Distribution</h3>
+      <p>Priority-based water allocation across multiple fields. Animated water flow visualization shows exactly where resources are going.</p>
+      <div class="feature-tag">Unique Feature</div>
+    </div>
+    <div class="feature-card" style="--delay: 0.4s">
+      <div class="feature-icon">🏆</div>
+      <h3>Gamification & Badges</h3>
+      <p>Farmers earn "Water Saver" badges for hitting efficiency targets — driving engagement and incentivizing sustainable practices.</p>
+    </div>
+    <div class="feature-card" style="--delay: 0.5s">
+      <div class="feature-icon">🌍</div>
+      <h3>Sustainability Tracker</h3>
+      <p>Track your CO₂ reduction and total water saved in real time. See your personal environmental impact grow over time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section about-section" id="about">
+  <div class="about-content">
+    <div class="about-text">
+      <span class="section-tag">THE PROBLEM</span>
+      <h2>Agriculture Uses <span class="gradient-text">70%</span> of Global Freshwater</h2>
+      <p>Traditional flood irrigation wastes up to 60% of water through evaporation, runoff, and over-irrigation. With climate change intensifying droughts, rural farmers need smarter tools — not just more water.</p>
+      <p>AquaSmart bridges the gap between IoT technology and rural agriculture by providing an affordable, accessible, AI-powered platform that any farmer can use from their phone.</p>
+      <div class="about-highlights">
+        <div class="highlight"><span>✅</span> No expensive hardware required</div>
+        <div class="highlight"><span>✅</span> Works on any device, any connection</div>
+        <div class="highlight"><span>✅</span> Built for rural accessibility</div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="soil-heatmap">
+        <div class="heatmap-title">🌡️ Soil Moisture Heatmap</div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+        <div class="heatmap-legend">
+          <span class="leg dry">Dry</span>
+          <div class="leg-bar"></div>
+          <span class="leg wet">Wet</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT SECTION -->
+<section class="section impact-section" id="impact">
+  <div class="section-header">
+    <span class="section-tag">REAL IMPACT</span>
+    <h2>Water Savings <span class="gradient-text">at Scale</span></h2>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-card">
+      <div class="impact-icon">💧</div>
+      <div class="impact-counter" data-target="1240000">0</div>
+      <p>Liters Saved This Month</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🌿</div>
+      <div class="impact-counter" data-target="3200">0</div>
+      <p>kg CO₂ Reduced</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🏅</div>
+      <div class="impact-counter" data-target="847">0</div>
+      <p>Badges Awarded</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🌾</div>
+      <div class="impact-counter" data-target="312">0</div>
+      <p>Farms Optimized</p>
+    </div>
+  </div>
+</section>
+
+<!-- SMS ALERT SIMULATION -->
+<section class="section sms-section">
+  <div class="sms-container">
+    <div class="sms-text">
+      <span class="section-tag">SMART ALERTS</span>
+      <h2>Never Miss a <span class="gradient-text">Critical Moment</span></h2>
+      <p>AquaSmart sends automated SMS alerts when soil moisture drops below critical thresholds, pumps fail, or unusual water usage is detected.</p>
+      <button class="btn-primary" id="simulateSMS">Simulate Alert →</button>
+    </div>
+    <div class="phone-mock">
+      <div class="phone-body">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="sms-bubble" id="smsBubble">
+            <div class="sms-sender">AquaSmart 💧</div>
+            <div class="sms-content" id="smsContent">
+              ⚠️ Field A3: Soil moisture at 18%. Irrigation recommended in next 2 hours. Tap to activate pump.
+            </div>
+            <div class="sms-time">Now</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>Ready to Farm <span class="gradient-text">Smarter?</span></h2>
+    <p>Join thousands of farmers already saving water with AquaSmart</p>
+    <a href="register.html" class="btn-primary btn-lg">Create Free Account →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span class="logo-icon">💧</span> AquaSmart
+      <p>Smart Irrigation & Water-Efficient Rural Distribution System</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">Built for Hackathon — Smart Agriculture & Rural Innovation Theme</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+particlesJS('particles-js', {
+  particles: {
+    number: { value: 60 },
+    color: { value: '#00d4ff' },
+    opacity: { value: 0.15 },
+    size: { value: 2, random: true },
+    line_linked: { enable: true, distance: 150, color: '#00d4ff', opacity: 0.08, width: 1 },
+    move: { enable: true, speed: 1.2, random: true }
+  },
+  interactivity: {
+    events: { onhover: { enable: true, mode: 'grab' } }
+  }
+});
+</script>
+</body>
+</html>

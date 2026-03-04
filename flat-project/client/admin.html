@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — AquaSmart</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+<div id="particles-js"></div>
+
+<div class="loader-overlay" id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">LOADING ADMIN PANEL</div>
+</div>
+
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="logo-icon">⚙️</span> Admin Panel
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-page="overview"><span class="nav-icon">📊</span> Overview</a>
+      <a class="nav-item" data-page="farmers"><span class="nav-icon">👨‍🌾</span> Farmers</a>
+      <a class="nav-item" data-page="consumption"><span class="nav-icon">💧</span> Consumption</a>
+      <a class="nav-item" data-page="reports"><span class="nav-icon">📋</span> Reports</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" style="background: linear-gradient(135deg,#ff6b6b,#ffd93d)">A</div>
+        <div>
+          <div class="user-name">Admin User</div>
+          <div class="user-role">⚙️ Administrator</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+        <button class="btn-theme" id="themeToggle">🌙</button>
+        <button class="btn-outline" id="logoutBtn" style="flex:1;font-size:0.8rem;padding:0.4rem 0.75rem;">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- OVERVIEW -->
+    <div class="page" id="page-overview">
+      <div class="dashboard-header">
+        <div><div class="page-title">Admin Overview</div><div class="page-sub">System-wide monitoring dashboard</div></div>
+        <div class="header-actions">
+          <span style="font-size:0.82rem;color:var(--accent-green);">🟢 All Systems Nominal</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" style="--card-accent:linear-gradient(135deg,#00d4ff,#0099bb)">
+          <div class="stat-card-icon">👨‍🌾</div>
+          <div class="stat-card-label">Total Farmers</div>
+          <div class="stat-card-value" id="totalFarmers">24</div>
+          <div class="stat-card-change">↑ 3 new this week</div>
+        </div>
+        <div class="stat-card" style="--card-accent:linear-gradient(135deg,#00ff88,#00cc66)">
+          <div class="stat-card-icon">💧</div>
+          <div class="stat-card-label">Total Water Used Today</div>
+          <div class="stat-card-value"><span id="totalWater">8,240</span> L</div>
+          <div class="stat-card-change">↓ 12% vs yesterday</div>
+        </div>
+        <div class="stat-card" style="--card-accent:linear-gradient(135deg,#ffb347,#ff8c00)">
+          <div class="stat-card-icon">🌾</div>
+          <div class="stat-card-label">Active Farms</div>
+          <div class="stat-card-value" id="activeFarms">18</div>
+          <div class="stat-card-change">Across 4 regions</div>
+        </div>
+        <div class="stat-card" style="--card-accent:linear-gradient(135deg,#a78bfa,#7c3aed)">
+          <div class="stat-card-icon">🎯</div>
+          <div class="stat-card-label">System Efficiency</div>
+          <div class="stat-card-value"><span id="sysEff">87</span>%</div>
+          <div class="stat-card-change">↑ 4% improvement</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card dash-col-8">
+          <div class="dash-card-header"><span class="dash-card-title">📈 Platform-Wide Water Usage</span></div>
+          <div class="chart-container"><canvas id="adminUsageChart"></canvas></div>
+        </div>
+        <div class="dash-card dash-col-4">
+          <div class="dash-card-header"><span class="dash-card-title">🌿 Efficiency Distribution</span></div>
+          <div class="chart-container"><canvas id="effDistChart"></canvas></div>
+        </div>
+        <div class="dash-card dash-col-12">
+          <div class="dash-card-header">
+            <span class="dash-card-title">🔔 Recent System Alerts</span>
+          </div>
+          <div id="systemAlerts"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FARMERS -->
+    <div class="page" id="page-farmers" style="display:none">
+      <div class="dashboard-header">
+        <div><div class="page-title">👨‍🌾 Farmers</div><div class="page-sub">All registered farmers</div></div>
+        <input type="text" id="farmerSearch" placeholder="🔍 Search farmers..." style="background:var(--bg-card);border:1px solid var(--glass-border);border-radius:8px;padding:0.5rem 0.75rem;color:var(--text-primary);font-family:var(--font-body);outline:none;width:220px;" oninput="filterFarmers(this.value)"/> <button class="btn-outline" style="font-size:0.8rem;padding:0.45rem 0.9rem;" onclick="loadFarmersPage()">↻ Refresh</button>
+      </div>
+      <div class="dash-card">
+        <table class="admin-table" id="farmerTable">
+          <thead>
+            <tr>
+              <th>Farmer</th><th>Email</th><th>Fields</th><th>Water Today</th><th>Efficiency</th><th>Badge</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="farmerBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CONSUMPTION -->
+    <div class="page" id="page-consumption" style="display:none">
+      <div class="dashboard-header">
+        <div><div class="page-title">💧 Water Consumption</div><div class="page-sub">Region-wise analytics</div></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card dash-col-6">
+          <div class="dash-card-header"><span class="dash-card-title">By Region</span></div>
+          <div class="chart-container" style="height:250px;"><canvas id="regionChart"></canvas></div>
+        </div>
+        <div class="dash-card dash-col-6">
+          <div class="dash-card-header"><span class="dash-card-title">By Crop Type</span></div>
+          <div class="chart-container" style="height:250px;"><canvas id="cropAdminChart"></canvas></div>
+        </div>
+        <div class="dash-card dash-col-12">
+          <div class="dash-card-header"><span class="dash-card-title">💦 Monthly Platform Savings</span></div>
+          <div class="chart-container" style="height:220px;"><canvas id="savingsChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="page" id="page-reports" style="display:none">
+      <div class="dashboard-header">
+        <div><div class="page-title">📋 Water Efficiency Reports</div></div>
+        <button class="btn-primary" onclick="generateReport()">Generate Report</button>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card dash-col-12">
+          <div id="reportContent" style="padding:0.5rem 0;">
+            <div style="text-align:center;color:var(--text-muted);padding:2rem;">Click "Generate Report" to create a water efficiency report</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/admin.js"></script>
+<script>
+particlesJS('particles-js', { particles: { number: { value: 25 }, color: { value: '#00d4ff' }, opacity: { value: 0.06 }, size: { value: 1.5 }, line_linked: { enable: true, distance: 150, color: '#00d4ff', opacity: 0.04, width: 1 }, move: { enable: true, speed: 0.8 } } });
+</script>
+</body>
+</html>

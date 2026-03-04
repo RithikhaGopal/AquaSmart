@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — AquaSmart</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+<div id="particles-js"></div>
+
+<!-- LOADER -->
+<div class="loader-overlay" id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">LOADING DASHBOARD</div>
+</div>
+
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="logo-icon">💧</span> AquaSmart
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-page="overview">
+        <span class="nav-icon">📊</span> Overview
+      </a>
+      <a class="nav-item" data-page="fields">
+        <span class="nav-icon">🗺️</span> My Fields
+      </a>
+      <a class="nav-item" data-page="irrigation">
+        <span class="nav-icon">🚿</span> Irrigation Control
+      </a>
+      <a class="nav-item" data-page="prediction">
+        <span class="nav-icon">🤖</span> AI Prediction
+      </a>
+      <a class="nav-item" data-page="analytics">
+        <span class="nav-icon">📈</span> Analytics
+      </a>
+      <a class="nav-item" data-page="sustainability">
+        <span class="nav-icon">🌍</span> Sustainability
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">JF</div>
+        <div>
+          <div class="user-name" id="userName">John Farmer</div>
+          <div class="user-role" id="userRole">🌾 Farmer</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; margin-top:1rem;">
+        <button class="btn-theme" id="themeToggle" style="flex:0 0 auto;">🌙</button>
+        <button class="btn-outline" id="logoutBtn" style="flex:1; font-size:0.8rem; padding:0.4rem 0.75rem;">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    
+    <!-- ======= OVERVIEW PAGE ======= -->
+    <div class="page" id="page-overview">
+      <div class="dashboard-header">
+        <div>
+          <div class="page-title">Good morning, <span id="greetName">Farmer</span>! 👋</div>
+          <div class="page-sub" id="currentDate">Loading...</div>
+        </div>
+        <div class="header-actions">
+          <div style="font-size:0.82rem; color:var(--text-muted);">🟢 System Online</div>
+          <button class="btn-primary" onclick="refreshData()">↻ Refresh</button>
+        </div>
+      </div>
+
+      <!-- STATS CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card" style="--card-accent: linear-gradient(135deg, #00d4ff, #0099bb)">
+          <div class="stat-card-icon">💧</div>
+          <div class="stat-card-label">Water Used Today</div>
+          <div class="stat-card-value"><span id="waterToday">0</span><span style="font-size:1rem"> L</span></div>
+          <div class="stat-card-change">↓ 18% less than yesterday</div>
+        </div>
+        <div class="stat-card" style="--card-accent: linear-gradient(135deg, #00ff88, #00cc66)">
+          <div class="stat-card-icon">🌱</div>
+          <div class="stat-card-label">Soil Moisture (Avg)</div>
+          <div class="stat-card-value"><span id="avgMoisture">0</span><span style="font-size:1rem">%</span></div>
+          <div class="stat-card-change">✅ Optimal range</div>
+        </div>
+        <div class="stat-card" style="--card-accent: linear-gradient(135deg, #ffb347, #ff8c00)">
+          <div class="stat-card-icon">⚡</div>
+          <div class="stat-card-label">Pump Sessions</div>
+          <div class="stat-card-value"><span id="pumpSessions">0</span></div>
+          <div class="stat-card-change">This week</div>
+        </div>
+        <div class="stat-card" style="--card-accent: linear-gradient(135deg, #a78bfa, #7c3aed)">
+          <div class="stat-card-icon">🏆</div>
+          <div class="stat-card-label">Efficiency Score</div>
+          <div class="stat-card-value"><span id="effScore">0</span><span style="font-size:1rem">/100</span></div>
+          <div class="stat-card-change" id="effBadge">Calculating...</div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD GRID -->
+      <div class="dash-grid">
+        <!-- Water Usage Chart -->
+        <div class="dash-card dash-col-8">
+          <div class="dash-card-header">
+            <span class="dash-card-title">💧 Water Usage — Last 7 Days</span>
+            <span class="dash-card-badge">Live</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="waterChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Pump Control -->
+        <div class="dash-card dash-col-4">
+          <div class="dash-card-header">
+            <span class="dash-card-title">🚿 Pump Control</span>
+          </div>
+          <div class="pump-control">
+            <button class="pump-btn" id="pumpBtn" onclick="togglePump()">💧</button>
+            <div class="pump-status" id="pumpStatus">OFF</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);" id="pumpInfo">Click to activate irrigation</div>
+            <div class="water-flow" style="width:100%">
+              <div class="water-flow-fill" id="waterFlowFill"></div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem;" id="flowLabel">Flow: 0 L/min</div>
+          </div>
+        </div>
+
+        <!-- Soil Heatmap -->
+        <div class="dash-card dash-col-6">
+          <div class="dash-card-header">
+            <span class="dash-card-title">🌡️ Soil Moisture Heatmap</span>
+            <span class="dash-card-badge">Auto-refresh</span>
+          </div>
+          <div class="heatmap-grid" id="dashHeatmap" style="grid-template-columns: repeat(12, 1fr); gap: 3px;"></div>
+          <div class="heatmap-legend" style="margin-top:0.75rem;">
+            <span style="font-size:0.7rem; color:var(--text-muted)">Dry</span>
+            <div class="leg-bar" style="flex:1; margin:0 0.5rem;"></div>
+            <span style="font-size:0.7rem; color:var(--text-muted)">Wet</span>
+          </div>
+        </div>
+
+        <!-- Efficiency Score Ring -->
+        <div class="dash-card dash-col-3">
+          <div class="dash-card-header">
+            <span class="dash-card-title">🎯 Efficiency Score</span>
+          </div>
+          <div class="efficiency-score">
+            <div class="score-ring">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+                  stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round"
+                  id="scoreRingFill" transform="rotate(-90 60 60)"/>
+                <defs>
+                  <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00d4ff"/>
+                    <stop offset="100%" style="stop-color:#00ff88"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="score-value">
+                <span id="scoreRingVal">--</span>
+                <span class="score-label-small">/ 100</span>
+              </div>
+            </div>
+            <div class="score-desc" id="scoreDesc">Calculating score...</div>
+          </div>
+        </div>
+
+        <!-- Water Saver Badge -->
+        <div class="dash-card dash-col-3">
+          <div class="dash-card-header">
+            <span class="dash-card-title">🏅 Your Badge</span>
+          </div>
+          <div class="badge-card" style="background:none; border:none; padding:0;">
+            <div class="badge-icon" id="badgeIcon">🏅</div>
+            <div class="badge-name" id="badgeName">Water Saver</div>
+            <div class="badge-desc" id="badgeDesc">Keep saving water to level up!</div>
+            <div style="margin-top:0.75rem; font-size:0.75rem; color:var(--text-muted);">
+              Progress to next badge:
+              <div style="height:4px; background:var(--glass-border); border-radius:2px; margin-top:0.35rem; overflow:hidden;">
+                <div id="badgeProgress" style="height:100%; background:var(--gradient-main); width:0; border-radius:2px; transition:width 1.5s ease;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Recommendation -->
+        <div class="dash-card dash-col-6">
+          <div class="dash-card-header">
+            <span class="dash-card-title">🤖 AI Recommendation</span>
+            <span class="dash-card-badge">Updated Now</span>
+          </div>
+          <div class="ai-card">
+            <div class="ai-inputs" id="aiInputs"></div>
+            <div class="ai-result">
+              <div class="ai-timing" id="aiTiming">Analyzing...</div>
+              <div style="font-size:0.82rem; color:var(--text-secondary);" id="aiReason">Processing soil and weather data...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Irrigation History -->
+        <div class="dash-card dash-col-12">
+          <div class="dash-card-header">
+            <span class="dash-card-title">📋 Irrigation History</span>
+            <button class="btn-outline" style="font-size:0.75rem; padding:0.3rem 0.75rem;" onclick="loadLogs()">Refresh</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="log-table" id="logTable">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Field</th>
+                  <th>Duration</th>
+                  <th>Water Used</th>
+                  <th>Moisture After</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="logBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= FIELDS PAGE ======= -->
+    <div class="page" id="page-fields" style="display:none">
+      <div class="dashboard-header">
+        <div>
+          <div class="page-title">🗺️ My Fields</div>
+          <div class="page-sub">Multi-field water distribution overview</div>
+        </div>
+        <button class="btn-primary" onclick="addField()">+ Add Field</button>
+      </div>
+
+      <!-- Water Flow Visualization -->
+      <div class="dash-card" style="margin-bottom:1.5rem;">
+        <div class="dash-card-header">
+          <span class="dash-card-title">💧 Water Distribution Flow</span>
+          <span class="dash-card-badge">Priority-Based</span>
+        </div>
+        <div id="flowVisualization" style="padding:1rem 0;">
+          <div style="text-align:center; font-size:0.82rem; color:var(--text-muted); margin-bottom:1.5rem;">
+            Water flows from source → Priority 1 → Priority 2 → Priority 3
+          </div>
+          <div class="flow-chart" id="flowChart"></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card dash-col-6">
+          <div class="dash-card-header">
+            <span class="dash-card-title">📊 Allocation by Field</span>
+          </div>
+          <div class="field-list" id="fieldList"></div>
+        </div>
+        <div class="dash-card dash-col-6">
+          <div class="dash-card-header">
+            <span class="dash-card-title">🌾 Field Details</span>
+          </div>
+          <div id="fieldDetails"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= IRRIGATION CONTROL PAGE ======= -->
+    <div class="page" id="page-irrigation" style="display:none">
+      <div class="dashboard-header">
+        <div>
+          <div class="page-title">🚿 Irrigation Control</div>
+          <div class="page-sub">Manual and scheduled pump management</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card dash-col-4">
+          <div class="dash-card-header"><span class="dash-card-title">Pump Status</span></div>
+          <div class="pump-control" style="padding:2rem 0;">
+            <button class="pump-btn" id="pumpBtn2" onclick="togglePump2()" style="width:100px; height:100px; font-size:2rem;">💧</button>
+            <div class="pump-status" id="pumpStatus2" style="font-size:1.2rem; font-weight:800;">OFF</div>
+            <div id="pumpTimer" style="font-size:0.85rem; color:var(--accent-blue);">--:--</div>
+            <div class="water-flow" style="width:100%; margin-top:1rem;">
+              <div class="water-flow-fill" id="waterFlowFill2"></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card dash-col-8">
+          <div class="dash-card-header"><span class="dash-card-title">⚙️ Schedule Settings</span></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label>Duration (minutes)</label>
+              <input type="number" id="schedDuration" value="30" min="5" max="120" style="background:var(--bg-card); border:1px solid var(--glass-border); border-radius:8px; padding:0.6rem; color:var(--text-primary); font-family:var(--font-body); width:100%; outline:none;"/>
+            </div>
+            <div class="form-group">
+              <label>Water Amount (L)</label>
+              <input type="number" id="schedAmount" value="200" min="50" max="1000" style="background:var(--bg-card); border:1px solid var(--glass-border); border-radius:8px; padding:0.6rem; color:var(--text-primary); font-family:var(--font-body); width:100%; outline:none;"/>
+            </div>
+            <div class="form-group">
+              <label>Field</label>
+              <select id="schedField" style="background:var(--bg-card); border:1px solid var(--glass-border); border-radius:8px; padding:0.6rem; color:var(--text-primary); font-family:var(--font-body); width:100%; outline:none;">
+                <option>Field A</option><option>Field B</option><option>Field C</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mode</label>
+              <select id="schedMode" style="background:var(--bg-card); border:1px solid var(--glass-border); border-radius:8px; padding:0.6rem; color:var(--text-primary); font-family:var(--font-body); width:100%; outline:none;">
+                <option>Manual</option><option>Auto (Sensor-triggered)</option><option>Scheduled</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="startScheduledPump()" style="margin-top:0.5rem;">Apply Settings</button>
+        </div>
+
+        <!-- Alerts Log -->
+        <div class="dash-card dash-col-12">
+          <div class="dash-card-header">
+            <span class="dash-card-title">🔔 SMS Alert Simulation</span>
+            <button class="btn-outline" style="font-size:0.75rem; padding:0.3rem 0.75rem;" onclick="sendSMSAlert()">Send Test Alert</button>
+          </div>
+          <div id="alertLog" style="display:flex; flex-direction:column; gap:0.5rem; max-height:200px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= AI PREDICTION PAGE ======= -->
+    <div class="page" id="page-prediction" style="display:none">
+      <div class="dashboard-header">
+        <div>
+          <div class="page-title">🤖 AI Irrigation Prediction</div>
+          <div class="page-sub">Smart water schedule recommendations</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card dash-col-5">
+          <div class="dash-card-header"><span class="dash-card-title">⚙️ Input Parameters</span></div>
+          <div class="form-group">
+            <label>Soil Moisture (%)</label>
+            <input type="range" id="aiSoilInput" min="0" max="100" value="45" oninput="updateAISlider(this, 'aiSoilVal')" style="width:100%; accent-color:var(--accent-blue);">
+            <span style="font-size:0.8rem; color:var(--accent-blue);" id="aiSoilVal">45%</span>
+          </div>
+          <div class="form-group">
+            <label>Rain Probability (%)</label>
+            <input type="range" id="aiRainInput" min="0" max="100" value="20" oninput="updateAISlider(this, 'aiRainVal')" style="width:100%; accent-color:var(--accent-blue);">
+            <span style="font-size:0.8rem; color:var(--accent-blue);" id="aiRainVal">20%</span>
+          </div>
+          <div class="form-group">
+            <label>Temperature (°C)</label>
+            <input type="range" id="aiTempInput" min="10" max="45" value="28" oninput="updateAISlider(this, 'aiTempVal')" style="width:100%; accent-color:var(--accent-blue);">
+            <span style="font-size:0.8rem; color:var(--accent-blue);" id="aiTempVal">28°C</span>
+          </div>
+          <div class="form-group">
+            <label>Crop Type</label>
+            <select id="aiCropInput" style="background:var(--bg-card); border:1px solid var(--glass-border); border-radius:8px; padding:0.6rem; color:var(--text-primary); width:100%; outline:none;">
+              <option>Wheat</option><option>Rice</option><option>Maize</option>
+              <option>Cotton</option><option>Sugarcane</option><option>Vegetables</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="runAIPrediction()" style="width:100%; margin-top:0.5rem;">
+            🤖 Run AI Analysis
+          </button>
+        </div>
+        <div class="dash-card dash-col-7">
+          <div class="dash-card-header">
+            <span class="dash-card-title">📊 AI Recommendation</span>
+            <span class="dash-card-badge" id="aiConfBadge">High Confidence</span>
+          </div>
+          <div id="aiResultCard"></div>
+        </div>
+
+        <div class="dash-card dash-col-12">
+          <div class="dash-card-header">
+            <span class="dash-card-title">📈 Prediction History</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="aiHistChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= ANALYTICS PAGE ======= -->
+    <div class="page" id="page-analytics" style="display:none">
+      <div class="dashboard-header">
+        <div><div class="page-title">📈 Analytics</div><div class="page-sub">Water usage deep dive</div></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card dash-col-8">
+          <div class="dash-card-header"><span class="dash-card-title">Monthly Water Usage</span></div>
+          <div class="chart-container" style="height:250px;">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+        <div class="dash-card dash-col-4">
+          <div class="dash-card-header"><span class="dash-card-title">Usage by Crop</span></div>
+          <div class="chart-container" style="height:250px;">
+            <canvas id="cropChart"></canvas>
+          </div>
+        </div>
+        <div class="dash-card dash-col-12">
+          <div class="dash-card-header"><span class="dash-card-title">💰 Water Savings Impact</span></div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; padding:0.5rem 0;">
+            <div style="text-align:center;">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.4rem;">TOTAL SAVED</div>
+              <div class="impact-counter" style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;" id="savedLiters">0</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Liters</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.4rem;">MONEY SAVED</div>
+              <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--accent-green);" id="savedMoney">₹0</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">This Month</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.4rem;">CO₂ REDUCED</div>
+              <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--accent-blue);" id="co2Saved">0</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">kg CO₂eq</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.4rem;">PREDICTION ACCURACY</div>
+              <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--accent-teal);" id="predAcc">0%</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">AI Model</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= SUSTAINABILITY PAGE ======= -->
+    <div class="page" id="page-sustainability" style="display:none">
+      <div class="dashboard-header">
+        <div><div class="page-title">🌍 Sustainability Tracker</div><div class="page-sub">Your environmental impact at a glance</div></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card dash-col-6">
+          <div class="dash-card-header"><span class="dash-card-title">Environmental Impact</span></div>
+          <div class="sustain-items" id="sustainItems"></div>
+        </div>
+        <div class="dash-card dash-col-6">
+          <div class="dash-card-header"><span class="dash-card-title">🏆 Badge Collection</span></div>
+          <div id="badgeCollection" style="display:flex; flex-wrap:wrap; gap:0.75rem;"></div>
+        </div>
+        <div class="dash-card dash-col-12">
+          <div class="dash-card-header"><span class="dash-card-title">📊 Weekly Savings Trend</span></div>
+          <div class="chart-container">
+            <canvas id="sustainChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/dashboard.js"></script>
+<script>
+particlesJS('particles-js', { particles: { number: { value: 30 }, color: { value: '#00d4ff' }, opacity: { value: 0.06 }, size: { value: 1.5 }, line_linked: { enable: true, distance: 150, color: '#00d4ff', opacity: 0.05, width: 1 }, move: { enable: true, speed: 0.8 } } });
+</script>
+</body>
+</html>
